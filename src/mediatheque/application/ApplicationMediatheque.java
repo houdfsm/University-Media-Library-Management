@@ -13,11 +13,8 @@ import mediatheque.service.RegleEmprunt;
 import mediatheque.util.ActionDocument;
 import mediatheque.util.Empruntable;
 
-/**
- * Partie I (Q1-Q2), Partie V & Projet Final :
- * Classe principale organisee dans le package mediatheque.application du projet GestionMediatheque.
- * Gere le menu interactif, la lecture clavier via Scanner et la validation des entrees.
- */
+// Partie I, Partie V et Projet Final : Classe principale du projet GestionMediatheque
+// Elle propose un menu interactif en console avec lecture et validation des saisies via Scanner
 public class ApplicationMediatheque {
     private static final Scanner sc = new Scanner(System.in);
     private static final Mediatheque m = new Mediatheque();
@@ -27,10 +24,10 @@ public class ApplicationMediatheque {
 
         int choix = 0;
         while (choix != 12) {
-            // Partie II Q5 : Affichage d'un attribut statique directement via la classe sans creer d'objet.
+            // Partie II : Affichage du nom de la mediatheque sans creer d'objet supplementaire
             afficherTitreSection(Mediatheque.nomMediatheque);
             afficherMenu();
-            // Partie V : Lecture et controle strict du choix utilisateur (entre 1 et 12).
+            // Partie V : Lecture et validation du choix saisi au clavier
             choix = lireEntierBorne("Votre choix : ", 1, 12);
 
             switch (choix) {
@@ -127,16 +124,15 @@ public class ApplicationMediatheque {
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
                 } catch (IOException ignored) {
-                    // Si cls echoue, la sequence ANSI ci-dessous prend le relais
+                    // Si cls echoue la sequence ANSI prend le relais
                 }
             }
-            // Sequence ANSI : curseur en haut a gauche + effacement de l'ecran et du tampon
+            // Efface le terminal et place le curseur en haut
             System.out.print("\033[H\033[2J\033[3J");
             System.out.flush();
             return;
         }
-        // Dans une console IDE (Eclipse/IntelliJ) sans pseudo-terminal, les lignes precedentes
-        // ne peuvent pas etre effacees par System.out : on garde un saut de ligne propre avant le cadre.
+        // Dans la console d'un IDE les lignes precedentes ne peuvent pas etre effacees donc on garde un saut propre
         System.out.println();
     }
 
@@ -154,7 +150,7 @@ public class ApplicationMediatheque {
         System.out.println("11. Supprimer un document     12. Quitter");
     }
 
-    // Partie V : Gestion des saisies invalides (lettres, chaines vides, nombres hors bornes).
+    // Partie V : Gestion des valeurs incorrectes et des saisies hors limites
     private static int lireEntierBorne(String message, int min, int max) {
         System.out.print(message);
         String plage = (max == Integer.MAX_VALUE)
@@ -235,14 +231,9 @@ public class ApplicationMediatheque {
         System.out.println("Adherent ajoute avec succes.");
     }
 
-    /*
-     * Partie VIII (Classe interne anonyme) :
-     * - Role : creer et instancier en une seule expression une classe sans nom qui implemente
-     *   l'interface ActionDocument pour un usage ponctuel.
-     * - Difference avec une classe interne ordinaire : une classe interne ordinaire possede un nom,
-     *   peut definir des constructeurs et etre instanciee plusieurs fois, alors qu'une classe interne
-     *   anonyme n'a pas de nom, n'a pas de constructeur explicite et sert a une implementation unique.
-     */
+    // Partie VIII : Classe interne anonyme implementant ActionDocument
+    // Elle permet de creer une implementation unique d'une interface directement sur place sans declarer de classe nommee
+    // Contrairement a une classe interne ordinaire elle n'a ni nom ni constructeur explicite
     private static void afficherTousLesDocuments() {
         ActionDocument actionAffichage = new ActionDocument() {
             @Override
@@ -254,13 +245,9 @@ public class ApplicationMediatheque {
         m.afficherDocuments();
     }
 
-    /*
-     * Partie IV (Gestion des references null) :
-     * Difference entre une reference null et un objet correctement instancie :
-     * - Une reference null ne pointe vers aucun objet en memoire ; acceder a ses methodes ou
-     *   attributs provoque une NullPointerException.
-     * - Un objet instancie avec new possede une adresse memoire valide et des attributs initialises.
-     */
+    // Partie IV : Difference entre reference null et objet instancie
+    // Une reference null ne pointe vers aucun objet en memoire et provoque une NullPointerException si on l'utilise directement
+    // Un objet instancie avec new existe en memoire avec ses attributs initialises
     private static void rechercherDocumentMenu() {
         if (m.estVideDocuments()) {
             System.out.println("Aucun document enregistre.");
@@ -280,7 +267,7 @@ public class ApplicationMediatheque {
             d = m.rechercherDocument(titre, annee);
         }
 
-        // Partie IV Q2-Q3 : Verification avant utilisation pour eviter NullPointerException.
+        // Partie IV : Verification avant utilisation pour eviter une NullPointerException
         if (d != null) {
             d.afficherDetails();
         } else {
@@ -308,7 +295,7 @@ public class ApplicationMediatheque {
         if (m.verifierDisponibilite(code)
                 && RegleEmprunt.verifierConditionsEmprunt(adherent, d)
                 && m.peutEtreEmprunte(d)) {
-            // Partie VII Q4 : Manipulation de l'objet via une reference de type interface Empruntable.
+            // Partie VII : Manipulation du document via une reference de type interface Empruntable
             Empruntable empruntable = d;
             empruntable.emprunter();
             System.out.println("Document emprunte avec succes par " + adherent.getNom() + " " + adherent.getPrenom() + ".");
@@ -341,7 +328,7 @@ public class ApplicationMediatheque {
     }
 
     private static void afficherStatistiquesEtAdherents() {
-        // Partie VIII : Creation et utilisation de Statistiques sans instancier Mediatheque.
+        // Partie VIII : Utilisation de Statistiques sans instancier Mediatheque
         Mediatheque.Statistiques stats = new Mediatheque.Statistiques();
         stats.afficherNombreTotalDocuments();
         stats.afficherNombreLivres();
@@ -362,7 +349,7 @@ public class ApplicationMediatheque {
             System.out.println("Document introuvable.");
             return;
         }
-        // Partie VIII Q4 : Creation d'un objet Historique a partir d'un objet Document.
+        // Partie VIII : Creation d'un objet Historique a partir d'un objet Document
         Document.Historique historique = d.new Historique();
         historique.afficherHistorique();
     }

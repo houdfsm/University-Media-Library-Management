@@ -7,26 +7,22 @@ import mediatheque.model.Livre;
 import mediatheque.model.Revue;
 import mediatheque.util.Empruntable;
 
-/**
- * Partie I, III, IV, VI, VII, VIII : Classe de gestion de la mediatheque.
- */
+// Partie I : Classe responsable de la gestion de la mediatheque
 public class Mediatheque {
-    // Partie II Q4-Q5 : Attribut statique accessible directement via Mediatheque.nomMediatheque
-    // sans avoir besoin de creer d'objet supplementaire.
+    // Partie II : Attribut statique affiche directement via la classe sans creer d'objet supplementaire
     public static final String nomMediatheque = "Mediatheque Universitaire";
 
-    // Partie VI : Collection polymorphe de type Document contenant des objets Livre et Revue.
+    // Partie VI : Collection de type Document contenant des objets Livre et Revue
     private final ArrayList<Document> documents = new ArrayList<>();
     private final ArrayList<Adherent> adherents = new ArrayList<>();
 
-    // Compteurs statiques utilises par la classe imbriquee statique Statistiques.
     private static int totalDocuments = 0;
     private static int totalLivres = 0;
     private static int totalRevues = 0;
     private static int totalAdherents = 0;
 
     public void ajouterDocument(Document d) {
-        // Partie VI : contains() utilise la methode redefinie equals() de Document (comparaison par code).
+        // Partie VI : La methode contains utilise equals de Document pour comparer deux documents par leur code
         if (d != null && !documents.contains(d)) {
             documents.add(d);
             totalDocuments++;
@@ -45,17 +41,10 @@ public class Mediatheque {
         }
     }
 
-    /*
-     * Partie IV (Cycle de vie des objets et Garbage Collector) :
-     * Lorsqu'un document est supprime de la liste, on retire sa reference de la collection
-     * puis on annule la reference locale (d = null). L'objet n'etant plus accessible par
-     * aucune reference active, il devient eligible au ramasse-miettes (Garbage Collector).
-     *
-     * Role du Garbage Collector :
-     * Il libere automatiquement l'espace memoire occupe dans le tas (heap) par les objets
-     * devenus inaccessibles. L'appel a System.gc() est une simple demande adressee a la JVM
-     * (sans garantie d'execution immediate).
-     */
+    // Partie IV : Cycle de vie des objets et Garbage Collector
+    // Quand on supprime un document de la liste et qu'on annule sa reference avec null l'objet devient inaccessible
+    // Role du Garbage Collector : il libere automatiquement la memoire des objets devenus inaccessibles
+    // System.gc() envoie une demande a la JVM pour lancer le Garbage Collector
     public boolean supprimerDocument(int code) {
         Document d = rechercherDocument(code);
         if (d == null) {
@@ -73,20 +62,16 @@ public class Mediatheque {
         return true;
     }
 
-    /*
-     * Partie III : Surcharge de methodes (Overloading) vs Redefinition (Overriding) :
-     * - Surcharge (Overloading) : definir plusieurs methodes portant le meme nom dans la meme
-     *   classe mais avec des listes de parametres differentes (type, nombre ou ordre).
-     * - Redefinition (Overriding) : une classe fille redefinit une methode heritee de sa classe
-     *   mere avec exactement la meme signature (meme nom et memes parametres).
-     */
+    // Partie III : Surcharge de methodes et difference avec la redefinition
+    // La surcharge consiste a definir plusieurs methodes de meme nom avec des parametres differents dans la meme classe
+    // La redefinition consiste pour une classe fille a reecrire une methode de la classe mere avec exactement la meme signature
     public Document rechercherDocument(int code) {
         for (Document d : documents) {
             if (d.getCode() == code) {
                 return d;
             }
         }
-        // Partie IV Q1 : Retourne null si aucun document ne correspond.
+        // Partie IV : Retourne null si le document n'existe pas
         return null;
     }
 
@@ -115,26 +100,20 @@ public class Mediatheque {
         return null;
     }
 
-    // Partie IV Q4 : Verifie l'existence d'un document avant toute tentative d'emprunt.
+    // Partie IV : Verifie l'existence d'un document avant de l'emprunter
     public boolean documentExiste(int code) {
         return rechercherDocument(code) != null;
     }
 
-    // Partie VII Q3 : Verifie si un objet Empruntable peut etre emprunte.
+    // Partie VII : Verifie si un objet de type Empruntable peut etre emprunte
     public boolean peutEtreEmprunte(Empruntable empruntable) {
         return empruntable != null && empruntable.estDisponible();
     }
 
-    /*
-     * Partie VIII : Classe locale Verification definie a l'interieur de verifierDisponibilite().
-     *
-     * Portee d'une classe interne locale et conditions d'acces aux variables locales :
-     * - Portee : la classe locale n'est visible et utilisable qu'a l'interieur du bloc/methode
-     *   ou elle est declaree.
-     * - Acces aux variables locales : elle ne peut acceder qu'aux variables locales de la methode
-     *   declarees final ou effectivement final (jamais modifiees apres initialisation), car la
-     *   classe locale capture une copie de leur valeur.
-     */
+    // Partie VIII : Classe interne locale Verification dans la methode verifierDisponibilite
+    // Portee et acces aux variables locales :
+    // Une classe locale n'est visible que dans la methode ou elle est declaree
+    // Elle ne peut acceder qu'aux variables locales declarees final ou effectivement final c'est a dire jamais modifiees
     public boolean verifierDisponibilite(int code) {
         final Document doc = rechercherDocument(code);
         final String etiquette = "[Verification] ";
@@ -173,13 +152,8 @@ public class Mediatheque {
         return adherents.isEmpty();
     }
 
-    /*
-     * Partie VI : Comportement et role du polymorphisme :
-     * La collection est de type Document, mais contient des instances de Livre et de Revue.
-     * Lors de l'appel d.afficherDetails() via une reference Document, la JVM execute a
-     * l'execution (liaison dynamique) la methode redefinie de la classe reelle de chaque objet
-     * (Livre ou Revue). Le polymorphisme permet ainsi de traiter uniformement des types differents.
-     */
+    // Partie VI : Role du polymorphisme
+    // Chaque element est manipule via une reference Document mais Java appelle automatiquement la methode afficherDetails de sa classe reelle Livre ou Revue
     public void afficherDocuments() {
         if (documents.isEmpty()) {
             System.out.println("Aucun document enregistre.");
@@ -200,17 +174,10 @@ public class Mediatheque {
         }
     }
 
-    /**
-     * Partie VIII : Classe imbriquee statique Statistiques.
-     *
-     * Difference entre classe interne non statique et classe imbriquee statique :
-     * - Classe interne non statique (ex. Document.Historique) : liee a une instance de la classe
-     *   externe, elle accede a tous ses membres (statiques et non statiques) et necessite un objet
-     *   externe pour etre instanciee (doc.new Historique()).
-     * - Classe imbriquee statique (ex. Mediatheque.Statistiques) : independante de toute instance
-     *   de la classe externe, elle n'accede qu'aux membres statiques de celle-ci et s'instancie
-     *   directement sans objet externe (new Mediatheque.Statistiques()).
-     */
+    // Partie VIII : Classe imbriquee statique Statistiques
+    // Difference avec une classe interne non statique :
+    // Une classe interne non statique necessite une instance de la classe externe et accede a tous ses attributs
+    // Une classe imbriquee statique s'instancie sans creer d'objet Mediatheque et n'accede qu'aux membres statiques
     public static class Statistiques {
         public void afficherNombreTotalDocuments() {
             System.out.println("Total de documents en mediatheque : " + totalDocuments);

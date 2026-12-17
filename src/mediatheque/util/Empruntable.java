@@ -1,8 +1,6 @@
 package mediatheque.util;
 
-/**
- * Partie VII : Interface definissant le contrat d'emprunt et de retour.
- */
+// Partie VII : Interface pour les objets pouvant etre empruntes et retournes
 public interface Empruntable {
     void emprunter();
     void retourner();

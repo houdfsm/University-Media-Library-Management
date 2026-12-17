@@ -1,14 +1,12 @@
 package mediatheque.model;
 
-/**
- * Partie I & Partie VI : Classe representant une revue, heritant de Document (extends).
- */
+// Partie I et Partie VI : Classe Revue qui herite de Document avec extends
 public class Revue extends Document {
     private int numero;
     private String periodicite;
 
     public Revue(int code, String titre, int anneePublication, int numero, String periodicite) {
-        // Partie VI Q3 : Appel du constructeur de la classe mere avec super.
+        // Partie VI : Appel du constructeur de la classe mere avec super
         super(code, titre, anneePublication);
         if (numero > 0) {
             this.numero = numero;
@@ -24,7 +22,7 @@ public class Revue extends Document {
         return periodicite;
     }
 
-    // Partie III Q4 : Validation pour garantir un numero de revue positif.
+    // Partie III : Validation pour garantir un numero de revue positif
     public void setNumero(int numero) {
         if (numero > 0) {
             this.numero = numero;
@@ -37,7 +35,7 @@ public class Revue extends Document {
         }
     }
 
-    // Partie VI & VII : Redefinition de afficherDetails() pour le polymorphisme.
+    // Partie VI et Partie VII : Redefinition de afficherDetails pour le polymorphisme
     @Override
     public void afficherDetails() {
         System.out.println(this);

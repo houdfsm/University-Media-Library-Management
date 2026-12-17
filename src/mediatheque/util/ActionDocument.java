@@ -1,9 +1,6 @@
 package mediatheque.util;
 
-/**
- * Partie VIII : Interface fonctionnelle utilisee pour definir une action sur les documents
- * via une classe interne anonyme dans la classe principale.
- */
+// Partie VIII : Interface contenant la methode executer utilisee par une classe anonyme
 public interface ActionDocument {
     void executer();
 }

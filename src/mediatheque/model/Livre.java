@@ -1,14 +1,12 @@
 package mediatheque.model;
 
-/**
- * Partie I & Partie VI : Classe representant un livre, heritant de Document (extends).
- */
+// Partie I et Partie VI : Classe Livre qui herite de Document avec extends
 public class Livre extends Document {
     private String auteur;
     private int nombrePages;
 
     public Livre(int code, String titre, int anneePublication, String auteur, int nombrePages) {
-        // Partie VI Q3 : Appel du constructeur de la classe mere avec super.
+        // Partie VI : Appel du constructeur de la classe mere avec super
         super(code, titre, anneePublication);
         this.auteur = estTexteValide(auteur) ? auteur.trim() : "";
         if (nombrePages > 0) {
@@ -30,20 +28,18 @@ public class Livre extends Document {
         }
     }
 
-    // Partie III Q4 : Validation pour empecher un nombre de pages negatif ou nul.
+    // Partie III : Validation pour empecher un nombre de pages negatif ou nul
     public void setNombrePages(int nombrePages) {
         if (nombrePages > 0) {
             this.nombrePages = nombrePages;
         }
     }
 
-    // Partie II Q5 (mot-cle final) : Tentative de redefinition de la methode final getCode() :
-    // @Override
+    // Partie II : Tentative de redefinition de la methode final getCode
     // public int getCode() { return 0; }
-    // Observation : Erreur de compilation ("getCode() in Livre cannot override getCode() in Document;
-    // overridden method is final"). Une methode final ne peut pas etre redefinie dans une sous-classe.
+    // Observation : Erreur de compilation car une methode final ne peut pas etre redefinie
 
-    // Partie VI & VII : Redefinition de afficherDetails() pour le polymorphisme.
+    // Partie VI et Partie VII : Redefinition de afficherDetails pour le polymorphisme
     @Override
     public void afficherDetails() {
         System.out.println(this);

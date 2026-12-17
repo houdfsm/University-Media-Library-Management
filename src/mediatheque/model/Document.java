@@ -3,59 +3,48 @@ package mediatheque.model;
 import java.util.ArrayList;
 import mediatheque.util.Empruntable;
 
-/**
- * Partie I (Q4-Q6) : Classe de base representant un document de la mediatheque.
- * Partie VII : Classe convertie en classe abstraite (abstract) car un document
- * represente un concept general et ne doit pas etre instancie directement sans
- * preciser s'il s'agit d'un Livre ou d'une Revue.
- *
- * Difference entre heritage de classe (extends) et implementation d'interface (implements) :
- * - L'heritage de classe (extends) permet a une classe fille d'heriter des attributs et
- *   methodes d'une seule classe mere (heritage simple en Java, relation "est un").
- * - L'implementation d'interface (implements) oblige la classe a fournir le corps des
- *   methodes d'un contrat (une classe peut implementer plusieurs interfaces).
- */
+// Partie I : Classe de base representant un document de la mediatheque
+// Partie VII : Classe rendue abstraite car un document est un concept general
+// Difference entre heritage et interface :
+// L'heritage avec extends permet d'heriter d'une seule classe mere pour partager code et attributs
+// L'implementation avec implements oblige la classe a definir les methodes d'un contrat et une classe peut en implementer plusieurs
 public abstract class Document implements Empruntable {
-    // Partie VII Q4-Q5 : Tentative d'instanciation directe de Document :
+    // Partie VII : Tentative d'instanciation directe de Document
     // Document d = new Document(1, "Test", 2024);
-    // Resultat : Erreur de compilation ("Document is abstract; cannot be instantiated"),
-    // car une classe abstraite ne peut pas etre instanciee directement.
+    // Resultat : Erreur de compilation car une classe abstraite ne peut pas etre instanciee directement
 
-    // Partie II : Le mot-cle final empeche la modification de code apres son initialisation.
-    // Partie III (Q1-Q2) : Attributs declares private pour proteger les donnees internes (encapsulation).
+    // Partie II : Le mot cle final empeche la modification du code apres son initialisation
+    // Partie III : Les attributs sont declares private pour proteger les donnees internes
     private final int code;
     private String titre;
     private int anneePublication;
     private boolean disponible;
 
-    // Partie II (Q1-Q2) : Attribut statique partage par toutes les instances pour compter les documents crees.
+    // Partie II : Attribut de classe pour compter le nombre total de documents crees
     private static int nbDocuments = 0;
 
-    // Partie VIII : Liste des operations effectuees sur ce document (utilisee par la classe interne Historique).
+    // Partie VIII : Liste des operations associees au document pour la classe interne Historique
     private final ArrayList<String> operations = new ArrayList<>();
 
-    // Partie III : Constructeur principal (surcharge de constructeurs).
+    // Partie III : Surcharge des constructeurs pour initialiser un document de plusieurs facons
     public Document(int code, String titre, int anneePublication, boolean disponible) {
         this.code = code;
         this.titre = estTexteValide(titre) ? titre.trim() : "";
         this.anneePublication = estAnneeValide(anneePublication) ? anneePublication : 2026;
         this.disponible = disponible;
-        // Partie II Q2 : Incrementation du compteur a chaque creation d'un document.
+        // Partie II : Incrementation du compteur a chaque creation d'un document
         nbDocuments++;
-        operations.add("Document enregistre (code=" + code + ")");
+        operations.add("Document enregistre (code " + code + ")");
     }
 
-    // Partie III : Second constructeur surcharge avec disponibilite initialisee a true par defaut.
     public Document(int code, String titre, int anneePublication) {
         this(code, titre, anneePublication, true);
     }
 
-    /*
-     * Partie III Q5 : Utilisation des modificateurs d'acces :
-     * - private : accessible uniquement dans la classe courante (attributs internes).
-     * - protected : accessible dans le meme package et dans les classes derivees (methodes utilitaires d'heritage).
-     * - public : accessible depuis toute l'application (constructeurs, accesseurs, methodes de service).
-     */
+    // Partie III : Utilisation des modificateurs d'acces
+    // private limite l'acces a la classe elle meme pour proteger les attributs
+    // protected autorise l'acces dans le meme package et dans les classes derivees
+    // public rend les methodes et constructeurs accessibles dans toute l'application
     protected static boolean estTexteValide(String texte) {
         return texte != null && !texte.trim().isEmpty();
     }
@@ -64,7 +53,7 @@ public abstract class Document implements Empruntable {
         return annee > 0 && annee <= 2026;
     }
 
-    // Partie II Q5 (mot-cle final) : Methode declaree final pour interdire sa redefinition dans les sous-classes.
+    // Partie II : Methode final qui ne peut pas etre redefinie dans une classe derivee
     public final int getCode() {
         return code;
     }
@@ -83,14 +72,14 @@ public abstract class Document implements Empruntable {
         }
     }
 
-    // Partie III Q4 : Validation dans le setter pour empecher une annee invalide.
+    // Partie III : Validation de la valeur dans le setter pour refuser une annee invalide
     public void setAnneePublication(int anneePublication) {
         if (estAnneeValide(anneePublication)) {
             this.anneePublication = anneePublication;
         }
     }
 
-    // Partie VII : Implementation des methodes de l'interface Empruntable.
+    // Partie VII : Implementation des methodes de l'interface Empruntable
     @Override
     public void emprunter() {
         if (disponible) {
@@ -112,20 +101,17 @@ public abstract class Document implements Empruntable {
         return disponible;
     }
 
-    // Partie VII Q2 : Methode abstraite que chaque sous-classe (Livre, Revue) doit redefinir.
+    // Partie VII : Methode abstraite redefinie dans Livre et Revue
     public abstract void afficherDetails();
 
-    // Partie II Q3 : Methode statique affichant le nombre total de documents crees.
+    // Partie II : Methode statique pour afficher le nombre total de documents
     public static void afficherNombreDocuments() {
-        System.out.println("Nombre total de documents crees (Document.nbDocuments) : " + nbDocuments);
+        System.out.println("Nombre total de documents crees : " + nbDocuments);
     }
 
-    /*
-     * Partie VI (Classe Object) :
-     * - toString() : heritee de Object, retourne une representation textuelle lisible de l'objet.
-     * - equals(Object) : heritee de Object, permet de comparer deux objets selon leur contenu logique
-     *   (ici le code d'identification unique) plutot que leurs adresses memoire.
-     */
+    // Partie VI : Role des methodes toString et equals heritees de Object
+    // toString retourne une description textuelle lisible de l'objet
+    // equals permet de comparer deux documents par leur contenu logique ici le code plutot que par leur adresse memoire
     @Override
     public String toString() {
         return code + " - " + titre + " (" + anneePublication + ") - "
@@ -149,19 +135,15 @@ public abstract class Document implements Empruntable {
         return Integer.hashCode(code);
     }
 
-    /**
-     * Partie VIII : Classe interne non statique Historique.
-     * Relation entre la classe interne et la classe externe :
-     * Une classe interne non statique est liee a une instance precise de la classe externe (Document).
-     * Elle possede un acces direct a tous les membres de cette instance, y compris les attributs private
-     * (code, titre, disponible, operations), et s'instancie a partir d'un objet Document (doc.new Historique()).
-     */
+    // Partie VIII : Classe interne non statique Historique
+    // Relation entre classe interne et classe externe :
+    // Une classe interne non statique depend d'une instance de Document et accede directement a ses attributs prives
     public class Historique {
         public void afficherHistorique() {
-            System.out.println("Historique du document [" + code + " - " + titre + "] (statut actuel : "
+            System.out.println("Historique du document " + code + " - " + titre + " (statut actuel : "
                     + (disponible ? "disponible" : "emprunte") + ") :");
             for (String op : operations) {
-                System.out.println("  - " + op);
+                System.out.println("  " + op);
             }
         }
     }

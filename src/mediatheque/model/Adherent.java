@@ -1,8 +1,6 @@
 package mediatheque.model;
 
-/**
- * Partie I & Partie VI : Classe mere representant un adherent de la mediatheque.
- */
+// Partie I et Partie VI : Classe mere representant un adherent de la mediatheque
 public class Adherent {
     private final int id;
     private String nom;

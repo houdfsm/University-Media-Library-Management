@@ -1,8 +1,6 @@
 package mediatheque.model;
 
-/**
- * Partie I & Partie VI : Classe representant un etudiant, heritant de Adherent.
- */
+// Partie I et Partie VI : Classe Etudiant qui herite de Adherent
 public class Etudiant extends Adherent {
     public Etudiant(int id, String nom, String prenom, String email) {
         super(id, nom, prenom, email);
